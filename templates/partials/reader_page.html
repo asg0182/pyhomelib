@@ -1,0 +1,31 @@
+<div class="page-text">
+  {{ page_html | safe }}
+</div>
+
+<nav class="pager">
+  {% if page > 1 %}
+    <button class="btn"
+            hx-get="/read/{{ book.id }}?page={{ page - 1 }}&partial=true"
+            hx-target="#reader-area"
+            hx-push-url="/read/{{ book.id }}?page={{ page - 1 }}"
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      ← Предыдущая
+    </button>
+  {% else %}
+    <button class="btn" disabled>← Предыдущая</button>
+  {% endif %}
+
+  <span class="page-num">Стр. {{ page }} из {{ total_pages }}</span>
+
+  {% if page < total_pages %}
+    <button class="btn"
+            hx-get="/read/{{ book.id }}?page={{ page + 1 }}&partial=true"
+            hx-target="#reader-area"
+            hx-push-url="/read/{{ book.id }}?page={{ page + 1 }}"
+            onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+      Следующая →
+    </button>
+  {% else %}
+    <button class="btn" disabled>Следующая →</button>
+  {% endif %}
+</nav>

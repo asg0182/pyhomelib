@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <title>PyHomeLib</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #10b981;
+      --success-hover: #059669;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 3rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    h1 { font-size: 1.5rem; margin: 0; }
+    .stats { color: var(--muted); font-size: 0.875rem; }
+
+    /* Форма многополевого поиска */
+    .search-panel {
+      background: var(--card);
+      padding: 1rem;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      margin-bottom: 1.5rem;
+    }
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.25rem; }
+    .field label { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+    .field input, .field select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-size: 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text);
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    .form-actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      margin-top: 0.9rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ghost { background: #e5e7eb; color: var(--text); }
+    .btn-ghost:hover { background: #d1d5db; }
+
+    .htmx-indicator { display: none; color: var(--muted); font-size: 0.9rem; }
+    .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { display: inline; }
+
+    /* Карточка книги */
+    .card {
+      background: var(--card);
+      padding: 1.1rem;
+      border-radius: 12px;
+      margin-bottom: 0.85rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .card-info { flex: 1; min-width: 0; }
+    .title { font-weight: 700; font-size: 1.1rem; line-height: 1.35; margin-bottom: 0.3rem; }
+    .author { font-size: 0.95rem; color: #374151; font-weight: 500; margin-bottom: 0.35rem; }
+    .series { font-size: 0.9rem; color: var(--primary); margin-bottom: 0.45rem; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+    .badge {
+      font-size: 0.78rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+    .badge-ext { background: #dbeafe; color: #1e40af; font-weight: 600; }
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      min-width: 125px;
+    }
+    .btn-read { background: #f3f4f6; color: var(--text); border: 1px solid var(--border); }
+    .btn-read:hover { background: #e5e7eb; }
+    .btn-dl { background: var(--success); color: #fff; }
+    .btn-dl:hover { background: var(--success-hover); }
+
+    /* Адаптация под смартфоны */
+    @media (max-width: 640px) {
+      .fields-grid { grid-template-columns: 1fr; }
+      .card { flex-direction: column; }
+      .card-actions {
+        flex-direction: row;
+        width: 100%;
+      }
+      .card-actions .btn { flex: 1; }
+      .form-actions .btn-primary { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 PyHomeLib</h1>
+    <div class="stats">В каталоге: {{ "{:,}".format(total_books).replace(",", " ") }} книг</div>
+  </header>
+
+  <form class="search-panel"
+        action="/"
+        method="get"
+        hx-get="/search"
+        hx-target="#results"
+        hx-push-url="true"
+        hx-indicator="#spinner">
+    <div class="fields-grid">
+      <div class="field">
+        <label for="f-author">Автор</label>
+        <input id="f-author" type="text" name="author" value="{{ filters.author }}" placeholder="Например: Стругацкий">
+      </div>
+      <div class="field">
+        <label for="f-title">Название книги</label>
+        <input id="f-title" type="text" name="title" value="{{ filters.title }}" placeholder="Например: Пикник на обочине">
+      </div>
+      <div class="field">
+        <label for="f-series">Серия</label>
+        <input id="f-series" type="text" name="series" value="{{ filters.series }}" placeholder="Например: Мир Полудня">
+      </div>
+      <div class="field">
+        <label for="f-genre">Жанр</label>
+        <select id="f-genre" name="genre">
+          <option value="" {% if not filters.genre %}selected{% endif %}>Все жанры</option>
+          {% for group_name, genres in grouped_genres %}
+            <optgroup label="{{ group_name }}">
+              {% for code, label in genres %}
+                <option value="{{ code }}" {% if filters.genre == code %}selected{% endif %}>
+                  {{ label }}
+                </option>
+              {% endfor %}
+            </optgroup>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <div class="field" style="min-width: 150px;">
+        <select name="ext" aria-label="Формат">
+          <option value="" {% if not filters.ext %}selected{% endif %}>Все форматы</option>
+          <option value="fb2" {% if filters.ext == 'fb2' %}selected{% endif %}>FB2</option>
+          <option value="epub" {% if filters.ext == 'epub' %}selected{% endif %}>EPUB</option>
+          <option value="pdf" {% if filters.ext == 'pdf' %}selected{% endif %}>PDF</option>
+          <option value="txt" {% if filters.ext == 'txt' %}selected{% endif %}>TXT</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary">🔍 Найти</button>
+      <a href="/" class="btn btn-ghost">Сбросить</a>
+      <span id="spinner" class="htmx-indicator">Ищем в базе...</span>
+    </div>
+  </form>
+
+  <div id="results">{% include "partials/results.html" %}</div>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://w3.org"
+      xmlns:dc="http://purl.org"
+      xmlns:opds="http://opds-spec.org">
+  <id>{{ feed_id }}</id>
+  <title>{{ title }}</title>
+  <updated>{{ updated }}</updated>
+
+  <link rel="self" href="{{ self_url }}" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  <link rel="start" href="{{ base_url }}/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="search" href="{{ base_url }}/opds/opensearch.xml" type="application/opensearchdescription+xml"/>
+  {% if next_url %}
+  <link rel="next" href="{{ next_url }}" type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  {% endif %}
+
+  {% for b in items %}
+  <entry>
+    <title>{{ b.title }}</title>
+    <id>urn:pyhomelib:book:{{ b.id }}</id>
+    <updated>{{ updated }}</updated>
+    {% if b.author %}
+    <author>
+      <name>{{ b.author }}</name>
+    </author>
+    {% endif %}
+    {% if b.lang %}
+    <dc:language>{{ b.lang }}</dc:language>
+    {% endif %}
+    <summary type="text">
+      {{- b.author or "Unknown author" -}}
+      {%- if b.series %} • {{ b.series }}{% if b.serno %} #{{ b.serno }}{% endif %}{% endif -%}
+      {%- if b.genre %} • {{ b.genre }}{% endif -%}
+    </summary>
+      <link rel="{{ acq_rel }}"
+        href="{{ b.download_url }}"
+        type="{{ b.mime_type }}"
+        length="{{ b.size }}"/>
+  </entry>
+  {% endfor %}
+</feed>

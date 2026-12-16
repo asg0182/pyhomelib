@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://w3.org"
+      xmlns:opds="http://opds-spec.org">
+  <id>{{ feed_id }}</id>
+  <title>{{ title }}</title>
+  <updated>{{ updated }}</updated>
+
+  <link rel="self" href="{{ self_url }}" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="start" href="{{ base_url }}/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="search" href="{{ base_url }}/opds/opensearch.xml" type="application/opensearchdescription+xml"/>
+  {% if next_url %}
+  <link rel="next" href="{{ next_url }}" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  {% endif %}
+
+  {% for item in items %}
+  <entry>
+    <title>{{ item.title }}</title>
+    <id>{{ item.id }}</id>
+    <updated>{{ updated }}</updated>
+    <content type="text">{{ item.subtitle }}</content>
+    <link rel="subsection"
+          href="{{ item.href }}"
+          type="application/atom+xml;profile=opds-catalog;kind={{ item.kind }}"/>
+  </entry>
+  {% endfor %}
+</feed>

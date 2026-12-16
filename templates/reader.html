@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ book.title }} — Читать онлайн</title>
+  <script src="/static/htmx.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: #f8f5ee;
+      color: #1f1f1f;
+      margin: 0;
+      padding: 0 1rem 3rem;
+    }
+    .topbar {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 1rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid #e2ddd2;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 0.9rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid #d1ccc0;
+      background: #fff;
+      color: #222;
+    }
+    .btn:hover { background: #efece4; }
+    .btn-dl { background: #10b981; color: #fff; border-color: #10b981; }
+    .btn-dl:hover { background: #059669; }
+    .btn[disabled] { opacity: 0.4; pointer-events: none; }
+
+    .book-header {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 760px;
+      margin: 1.25rem auto;
+    }
+    .book-header h1 { font-size: 1.4rem; margin: 0 0 0.3rem; }
+    .book-header .sub { color: #555; font-size: 0.95rem; }
+    .annotation {
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: #efeadd;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    .reader-container {
+      max-width: 760px;
+      margin: 0 auto;
+      background: #fffdf9;
+      padding: 1.5rem 1.75rem;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      font-size: 1.12rem;
+      line-height: 1.7;
+    }
+    .reader-container p { text-indent: 1.5em; margin: 0 0 0.85em; }
+    .reader-container h3, .reader-container h4 {
+      font-family: system-ui, sans-serif;
+      text-align: center;
+      margin: 1.5em 0 0.8em;
+    }
+    .reader-container blockquote {
+      font-style: italic;
+      color: #555;
+      border-left: 3px solid #d1ccc0;
+      padding-left: 1rem;
+      margin: 1rem 0;
+    }
+    .spacer { height: 1em; }
+
+    .pager {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ece7dc;
+      gap: 0.5rem;
+    }
+    .page-num { font-size: 0.9rem; color: #666; }
+
+    @media (max-width: 640px) {
+      .reader-container { padding: 1.1rem 1rem; font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a class="btn" href="javascript:history.back()">← Назад к поиску</a>
+    <a class="btn btn-dl" href="/download/{{ book.id }}">⬇ Скачать ({{ book.ext|upper }})</a>
+  </div>
+
+  <div class="book-header">
+    <h1>{{ book.title }}</h1>
+    <div class="sub">{{ book.author or "Автор не указан" }}{% if book.series %} • {{ book.series }} #{{ book.serno }}{% endif %}</div>
+    {% if annotation and page == 1 %}
+      <div class="annotation"><strong>Аннотация:</strong> {{ annotation }}</div>
+    {% endif %}
+  </div>
+
+  <main id="reader-area" class="reader-container">
+    {% include "partials/reader_page.html" %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://w3.org"
+      xmlns:opds="http://opds-spec.org">
+  <id>urn:pyhomelib:root</id>
+  <title>PyHomeLib Catalog</title>
+  <updated>{{ updated }}</updated>
+  <author>
+    <name>PyHomeLib</name>
+  </author>
+
+  <link rel="self" href="{{ base_url }}/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="start" href="{{ base_url }}/opds" type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  <link rel="search" href="{{ base_url }}/opds/opensearch.xml" type="application/opensearchdescription+xml"/>
+
+  <entry>
+    <title>New Arrivals</title>
+    <id>urn:pyhomelib:new</id>
+    <updated>{{ updated }}</updated>
+    <content type="text">Recently added books ({{ total_books }} total)</content>
+    <link rel="{{ sort_new_rel }}"
+        href="{{ base_url }}/opds/new"
+        type="application/atom+xml;profile=opds-catalog;kind=acquisition"/>
+  </entry>
+
+  <entry>
+    <title>Authors</title>
+    <id>urn:pyhomelib:authors</id>
+    <updated>{{ updated }}</updated>
+    <content type="text">Browse authors alphabetically</content>
+    <link rel="subsection"
+          href="{{ base_url }}/opds/authors"
+          type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+
+  <entry>
+    <title>Series</title>
+    <id>urn:pyhomelib:series</id>
+    <updated>{{ updated }}</updated>
+    <content type="text">Browse book series alphabetically</content>
+    <link rel="subsection"
+          href="{{ base_url }}/opds/series"
+          type="application/atom+xml;profile=opds-catalog;kind=navigation"/>
+  </entry>
+</feed>

@@ -1,0 +1,39 @@
+{% if has_query %}
+  {% if items %}
+    {% for b in items %}
+      <article class="card">
+        <div class="card-info">
+          <div class="title">{{ b.title }}</div>
+          <div class="author">{{ b.author or "Автор не указан" }}</div>
+
+          {% if b.series %}
+            <div class="series">
+              Серия: {{ b.series }}{% if b.serno %} (книга №{{ b.serno }}){% endif %}
+            </div>
+          {% endif %}
+
+          <div class="badges">
+            <span class="badge badge-ext">{{ b.ext|upper }}</span>
+            <span class="badge">{{ (b.size / 1024)|round|int }} КБ</span>
+            {% if b.lang %}<span class="badge">Язык: {{ b.lang|upper }}</span>{% endif %}
+            {% if b.date %}<span class="badge">Добавлено: {{ b.date }}</span>{% endif %}
+            {% if b.genre %}
+              {% for g in b.genre|human_genres %}
+                <span class="badge">{{ g }}</span>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="card-actions">
+          {% if b.ext|lower in ["fb2", "txt"] %}
+            <a class="btn btn-read" href="/read/{{ b.id }}?back={{ request.url.query | urlencode }}">📖 Читать</a>
+          {% endif %}
+          <a class="btn btn-dl" href="/download/{{ b.id }}">⬇ Скачать</a>
+        </div>
+      </article>
+    {% endfor %}
+  {% else %}
+    <p>По заданным параметрам ничего не найдено. Попробуйте упростить запрос.</p>
+  {% endif %}
+{% endif %}

@@ -1,0 +1,15 @@
+[project]
+name = "pyhomelib"
+version = "0.2.0"
+description = "Lightweight self-hosted web, online reader and OPDS catalog for .inpx book collections"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "jinja2>=3.1.0,<4.0.0",
+]
+
+[tool.setuptools]
+packages = ["lib"]
+py-modules = ["app", "import_inpx"]

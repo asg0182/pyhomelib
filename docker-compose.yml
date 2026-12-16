@@ -1,0 +1,16 @@
+services:
+  pyhomelib:
+    build: .
+    image: pyhomelib:latest
+    container_name: pyhomelib
+    # Uncomment and adjust UID:GID for NAS systems (e.g., "1026:100" on Synology DSM)
+    # user: "1000:1000"
+    ports:
+      - "8000:8000"
+    volumes:
+      # Mount your data directory as read-only (:ro) for maximum safety
+      - ./data:/data:ro
+    environment:
+      - LIB_DB_PATH=/data/db/library.db
+      - LIB_BOOKS_DIR=/data/books
+    restart: unless-stopped
