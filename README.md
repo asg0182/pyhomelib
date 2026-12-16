@@ -26,6 +26,13 @@ Many large e-book collections are distributed as hundreds of `.zip` archives acc
 - **Safe Read-Only Mode:** Connects to SQLite in `immutable` read-only mode (`?mode=ro&immutable=1`), eliminating file-locking issues and permission headaches on NAS systems like Synology DSM.
 
 ---
+## 📸 Screenshots
+
+| Multi-Field Search | Built-In Browser Reader |
+| :---: | :---: |
+| ![Search UI](docs/images/search.png) | ![Online Reader](docs/images/results.png) |
+
+---
 
 ## 📁 Project Structure
 
