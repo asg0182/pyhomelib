@@ -1,6 +1,6 @@
 # 📚 PyHomeLib
 
-[![Build and Push Docker Image](https://github.asg0182/pyhomelib/actions/workflows/docker.yml/badge.svg)](https://github.comasg0182/pyhomelib/actions/workflows/docker.yml)
+[![Build and Push Docker Image](https://github.com/asg0182/pyhomelib/actions/workflows/docker.yml/badge.svg)](https://github.com/asg0182/pyhomelib/actions/workflows/docker.yml)
 
 
 **PyHomeLib** is a fast, lightweight, self-hosted web catalog, built-in browser reader, and OPDS 1.2 server for large e-book collections indexed with `.inpx` files (a modern web alternative to MyHomeLib).
