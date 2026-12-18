@@ -1,7 +1,6 @@
 services:
   pyhomelib:
-    build: .
-    image: pyhomelib:latest
+    image: ghcr.io/asg0182/pyhomelib:latest
     container_name: pyhomelib
     # Uncomment and adjust UID:GID for NAS systems (e.g., "1026:100" on Synology DSM)
     # user: "1000:1000"

@@ -108,31 +108,28 @@ Open **`http://localhost:8000`** in your browser.
 
 ## 🐳 Docker & NAS Deployment (Synology / Unraid / TrueNAS)
 
-### 1. Build the image
+Pre-built multi-architecture Docker images (`linux/amd64` and `linux/arm64`) are automatically published to **GitHub Container Registry** (`ghcr.io`). No local build is required.
 
-```bash
-docker build -t pyhomelib:latest .
-```
+### 1. Import the database using the container
 
-### 2. Import the database using the container
+Run the importer once to generate `library.db` from your `.inpx` index:
 
 ```bash
 docker run --rm \
-  -v $(pwd)/data:/data \
+  -v \$(pwd)/data:/data \
   -v /path/to/collection.inpx:/import.inpx:ro \
-  pyhomelib:latest \
+  ghcr.io/<username>/pyhomelib:latest \
   python import_inpx.py /import.inpx -o /data/db/library.db
 ```
 
-### 3. Start with Docker Compose
+### 2. Start with Docker Compose
 
-Example `docker-compose.yml`:
+Create a `docker-compose.yml` file (or paste it into Synology **Container Manager -> Project**):
 
 ```yaml
 services:
   pyhomelib:
-    build: .
-    image: pyhomelib:latest
+    image: ghcr.io/<username>/pyhomelib:latest
     container_name: pyhomelib
     # Uncomment and adjust UID:GID for NAS systems (e.g., "1026:100" on Synology DSM)
     # user: "1000:1000"
@@ -147,8 +144,16 @@ services:
     restart: unless-stopped
 ```
 
+Start the service:
+
 ```bash
 docker compose up -d
+```
+
+To update to the latest version later:
+
+```bash
+docker compose pull && docker compose up -d
 ```
 
 ---
